@@ -242,7 +242,8 @@ namespace {
             Unknown,
             Trimui,
             Miyoo,
-            Anbernic
+            Anbernic,
+            Powkiddy
         };
 
         enum Model {
@@ -262,7 +263,8 @@ namespace {
             RG35XXSP,
             RG35XXPRO,
             RG28XX,
-            RGCubeXX
+            RGCubeXX,
+            RGB30
         };
 
         enum Platform {
@@ -270,7 +272,8 @@ namespace {
             tg5040,
             tg5050,
             my355,
-            h700
+            h700,
+            rgb30
         };
 
         DeviceInfo() {
@@ -340,6 +343,10 @@ namespace {
                     m_vendor = Anbernic;
                     m_model = RGCubeXX;
                     m_platform = h700;
+                } else if(exactMatch("rgb30", device)) {
+                    m_vendor = Powkiddy;
+                    m_model = RGB30;
+                    m_platform = rgb30;
                 }
             }
         }
@@ -377,15 +384,16 @@ namespace {
         bool hasAnalogSticks() const {
             return m_model == SmartPro || m_model == SmartProS || m_model == BrickPro
                 || m_model == RG40XXV || m_model == RG40XXH || m_model == RGCubeXX
-                || m_model == RG34XXSP || m_model == RG35XXH || m_model == RG35XXPRO;
+                || m_model == RG34XXSP || m_model == RG35XXH || m_model == RG35XXPRO
+                || m_model == RGB30;
         }
 
         bool hasWifi() const {
-            return m_platform == tg5050 || m_platform == tg5040 || m_platform == my355 || m_platform == h700;
+            return m_platform == tg5050 || m_platform == tg5040 || m_platform == my355 || m_platform == h700 || m_platform == rgb30;
         }
 
         bool hasBluetooth() const {
-            return m_platform == tg5050 || m_platform == tg5040 || m_platform == my355 || m_platform == h700;
+            return m_platform == tg5050 || m_platform == tg5040 || m_platform == my355 || m_platform == h700 || m_platform == rgb30;
         }
 
     private:
@@ -709,7 +717,7 @@ int main(int argc, char *argv[])
             );
         }
 
-        if(deviceInfo.getPlatform() == DeviceInfo::tg5040 || deviceInfo.getPlatform() == DeviceInfo::h700)
+        if(deviceInfo.getPlatform() == DeviceInfo::tg5040 || deviceInfo.getPlatform() == DeviceInfo::h700 || deviceInfo.getPlatform() == DeviceInfo::rgb30)
         {
             systemItems.push_back(
                 new MenuItem{ListItemType::Generic, "Keep awake over USB", "Prevent screen-off and sleep while connected to a\ncomputer as a USB device (not just charging).", {false, true}, on_off,

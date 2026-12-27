@@ -26,10 +26,16 @@ PROCS = -j4
 
 BUILD_ROOT=../../$(PLATFORM)/cores
 
+# The platform name passed to each core's own makefile, and where that
+# platform's core patches live. A platform can build another platform's
+# patched-in core targets by setting both.
+CORE_PLATFORM ?= $(PLATFORM)
+PATCHES_DIR ?= patches
+
 define TEMPLATE=
 
 $1_REPO ?= https://github.com/libretro/$(1)
-$1_MAKE ?= make $(and $($1_MAKEFILE),-f $($1_MAKEFILE)) platform=$(PLATFORM) $($(1)_FLAGS)
+$1_MAKE ?= make $(and $($1_MAKEFILE),-f $($1_MAKEFILE)) platform=$(CORE_PLATFORM) $($(1)_FLAGS)
 $1_BUILD_PATH ?= $(1)
 
 src/$(1):
@@ -39,7 +45,7 @@ src/$(1):
 	$(if $($1_SUBMODULES),cd src/$(1) && git submodule init $($1_SUBMODULES) && git submodule update $($1_SUBMODULES),cd src/$(1) && git submodule update --init --recursive)
 
 src/$(1)/.patched: src/$(1)
-	(test ! -f patches/$(1).patch) || (test -f src/$(1)/.patched) || (cd src/$(1) && $(PATCH) -p1 < ../../patches/$(1).patch && touch .patched && true)
+	(test ! -f $(PATCHES_DIR)/$(1).patch) || (test -f src/$(1)/.patched) || (cd src/$(1) && $(PATCH) -p1 < ../../$(PATCHES_DIR)/$(1).patch && touch .patched && true)
 
 src/$(1)/.patched-all:
 	(test ! -d ../../all/cores/patches/$(1)) || (test -f src/$(1)/.patched-all) || (cd src/$(1) && $(foreach patch, $(sort $(wildcard ../../all/cores/patches/$(1)/*.patch)), $(PATCH) -p1 < ../../$(patch) &&) touch .patched-all && true)

@@ -44,6 +44,18 @@ Copy the "dmenu.bin" file (found inside the "h700" folder) to the root of your s
 
 IMPORTANT: In the stock OS, set the user interface theme to "old style" (default) — not "MU style 1" or "MU style 2", otherwise NextUI will not start.
 
+POWKIDDY RGB30
+
+NextUI runs on top of dArkOS. Flash dArkOS for the RGB30 and boot it once so it can set up its EASYROMS partition:
+
+	https://github.com/christianhaitian/dArkOS
+
+On the EASYROMS partition, make a "NextUI" folder and copy everything in this release (including "MinUI.zip", without unzipping) into it. "NextUI" acts as the root of the SD card: your "Roms" and "Bios" folders go inside it.
+
+Copy "Install NextUI.sh" (found inside the "rgb30" folder) to the "tools" folder on EASYROMS. On the device, run it from Options > Tools in EmulationStation. The RGB30 reboots into NextUI and finishes installing.
+
+To return to dArkOS, run Tools > Boot dArkOS in NextUI. Running "Install NextUI" again switches back. If NextUI won't start, put the card in a computer and create an empty file named "disable-boot" in the "NextUI" folder.
+
 MIYOO FLIP
 
 Copy the "miyoo355" folder and "MinUI.zip" (without unzipping) to the root of the SD card. Put the SD card into the right slot (beneath the power button).
@@ -53,7 +65,7 @@ Updating
 
 ALL
 
-Copy "MinUI.zip" (without unzipping) to the root of the SD card containing your Roms.
+Copy "MinUI.zip" (without unzipping) to the root of the SD card containing your Roms. On the RGB30 that is the "NextUI" folder on the EASYROMS partition.
 
 ----------------------------------------
 Shortcuts
@@ -72,6 +84,12 @@ ANBERNIC RG XX
 
   Menu button: Quick menu
   Select button: Game switcher
+
+POWKIDDY RGB30
+
+  Select + Start: Quick menu (stands in for the Menu button, which the RGB30 doesn't have)
+  Select button: Game switcher
+  Start + Volume: Brightness
 
 ----------------------------------------
 Quicksave & auto-resume
@@ -197,6 +215,13 @@ To fewt and the entire JELOS community, for JELOS (without which MinUI would not
 Check out JELOS:
 
   https://github.com/JustEnoughLinuxOS/distribution
+
+To christianhaitian and the ArkOS and dArkOS contributors, for dArkOS, which NextUI runs on top of on the RGB30, and to Turro75 for MyMinUI, whose RGB30 support mapped out the hardware.
+
+Check out dArkOS and MyMinUI:
+
+  https://github.com/christianhaitian/dArkOS
+  https://github.com/Turro75/MyMinUI
 
 To Steward, for maintaining exhaustive documentation on a plethora of devices:
 

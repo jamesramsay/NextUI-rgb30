@@ -102,6 +102,10 @@ int main(int argc , char* argv[]) {
 			last_raxis = pad.raxis;
 		}
 		if (PAD_isPressed(BTN_SELECT) && PAD_isPressed(BTN_START)) quit = 1;
+#ifdef MENU_IS_SELECT_START
+		// the platform reports Select+Start as Menu, never as both buttons
+		if (PAD_isPressed(BTN_MENU)) quit = 1;
+#endif
 		
 		// PWR_update(&dirty, NULL, NULL,NULL);
 		

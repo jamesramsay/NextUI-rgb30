@@ -10,6 +10,10 @@ HOST_WORKSPACE=$(shell pwd)/workspace
 GUEST_WORKSPACE=/root/workspace
 
 TOOLCHAIN_NAME=$(PLATFORM)
+# rgb30 has no toolchain image of its own; it runs against dArkOS's libraries.
+ifeq ($(PLATFORM),rgb30)
+TOOLCHAIN_NAME=tg5040
+endif
 
 GIT_IF_NECESSARY=toolchains/$(TOOLCHAIN_NAME)-toolchain
 INIT_IF_NECESSARY=toolchains/$(TOOLCHAIN_NAME)-toolchain/.build

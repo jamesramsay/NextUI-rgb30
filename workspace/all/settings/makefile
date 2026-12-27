@@ -32,7 +32,7 @@ CFLAGS += $(INCDIR) -DPLATFORM=\"$(PLATFORM)\"
 CXXFLAGS += $(CFLAGS) -std=c++17
 CFLAGS += -fpermissive
 LDFLAGS +=  -lmsettings -lcrypto
-ifneq (,$(filter $(PLATFORM),tg5040 tg5050 h700))
+ifneq (,$(filter $(PLATFORM),tg5040 tg5050 h700 rgb30))
 # drop as soon as we use btagent on all platforms
 CXXFLAGS += -DHAS_BTAGENT
 CXXSOURCE += btagent.cpp

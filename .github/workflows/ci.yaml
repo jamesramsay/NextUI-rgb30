@@ -138,6 +138,19 @@ jobs:
         env:
           PLATFORM: h700
 
+      # The RGB30 runs h700's cores (workspace/rgb30/cores/makefile).
+      - name: Download Cores (rgb30)
+        uses: actions/download-artifact@v8.0.2
+        with:
+          path: workspace/rgb30/cores/output/
+          pattern: core-h700-*
+          merge-multiple: true
+
+      - name: Build (rgb30)
+        run: make rgb30
+        env:
+          PLATFORM: rgb30
+
       - name: Special
         run: make special
 

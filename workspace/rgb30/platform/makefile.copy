@@ -1,0 +1,13 @@
+$(PLATFORM):
+	# Runs on top of dArkOS, which provides SDL2, EGL/GLES (Mali), ALSA and unzip.
+
+	# One-time installer, run from dArkOS's Options > Tools menu.
+	mkdir -p ./build/BASE/rgb30
+	cp "./workspace/$@/install/Install NextUI.sh" ./build/BASE/rgb30/
+
+	# boot shim: emulationstation.service runs .tmp_update/rgb30.sh once installed
+	cp ./workspace/$@/install/boot.sh ./build/BOOT/common/$@.sh
+	mkdir -p ./build/BOOT/common/$@/
+	cp ./workspace/$@/install/boot-nextui.sh ./build/BOOT/common/$@/
+	cp ./workspace/$@/install/logo.png ./build/BOOT/common/$@/
+	cp ./workspace/all/show2/build/$@/show2.elf ./build/BOOT/common/$@/
