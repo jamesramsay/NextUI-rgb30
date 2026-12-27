@@ -108,8 +108,13 @@ void Core_applyCheats(struct Cheats *cheats)
 		// no code means it describes a memory write, applied by Cheats_apply
 		if (!cheats->cheats[i].code)
 			continue;
+		// pass only enabled cheats, as RetroArch does: PicoDrive keeps disabled
+		// ones and rewrites their address with the value it held at load time
+		// every frame, which freezes game RAM
+		if (!cheats->cheats[i].enabled)
+			continue;
 
-		core.cheat_set(idx++, cheats->cheats[i].enabled, cheats->cheats[i].code);
+		core.cheat_set(idx++, true, cheats->cheats[i].code);
 	}
 }
 
