@@ -23,6 +23,10 @@ if pgrep bluetoothd > /dev/null; then
 	"$SYSTEM_PATH/etc/bluetooth/bt_init.sh" stop || true
 fi
 
+# Testing aid: a sleep history that survives the next launch's log rotation.
+suspend_log="${LOGS_PATH:-/tmp}/suspend.txt"
+echo "$(date '+%F %T') suspend" >> "$suspend_log"
+
 >&2 echo "Suspending..."
 sleep_retval=1
 for i in 1 2 3; do
@@ -30,6 +34,7 @@ for i in 1 2 3; do
 	echo mem > /sys/power/state
 	sleep_retval=$?
 	>&2 echo "Deep sleep attempt $i: kernel returned $sleep_retval"
+	echo "$(date '+%F %T') attempt $i returned $sleep_retval after $(( $(date +%s) - sleep_time ))s" >> "$suspend_log"
 	[ $sleep_retval -eq 0 ] && break
 
 	# A failed return after a real sleep still counts as a sleep; otherwise
@@ -42,6 +47,12 @@ for i in 1 2 3; do
 done
 
 >&2 echo "Resumed from suspend."
+{
+	echo "$(date '+%F %T') resumed, exit $sleep_retval," \
+		"failed devices: $(cat /sys/power/suspend_stats/last_failed_dev 2>/dev/null)," \
+		"wakeup irq: $(cat /sys/power/pm_wakeup_irq 2>/dev/null)"
+	dmesg | grep -i -E 'PM: |suspend|wakeup' | tail -n 5
+} >> "$suspend_log" 2>/dev/null
 if [ -f "$asound_state_dir/asound.state.pre" ]; then
 	alsactl --file "$asound_state_dir/asound.state.pre" restore || true
 fi
